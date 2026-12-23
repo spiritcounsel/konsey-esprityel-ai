@@ -53,4 +53,4 @@ main{transition:padding .9s}body.praying main{padding-top:37svh}body.praying .ve
 .verse{position:relative;z-index:1;padding:72px 24px;text-align:center;color:var(--soft);font-size:15px}
 .verse p{font:400 clamp(28px,4.4vw,46px)/1.15 var(--sf);color:var(--ink);max-width:18em;margin:12px auto 16px;text-wrap:balance}
 footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size:13px;padding:20px 24px 28px}
-#share{margin-top:14px}.fine a,footer a{color:var(--ink)}#rep.err{color:var(--soft)}.doc{max-width:680px;margin:auto;padding:64px 24px}.doc a{color:#f0c078}.doc h1{font-size:44px}.doc h2{font-size:26px;margin:28px 0 6px}.doc p{margin-bottom:10px}
+#share{margin-top:14px}.lit{order:-1}.fine a,footer a{color:var(--ink)}#rep.err{color:var(--soft)}.doc{max-width:680px;margin:auto;padding:64px 24px}.doc a{color:#f0c078}.doc h1{font-size:44px}.doc h2{font-size:26px;margin:28px 0 6px}.doc p{margin-bottom:10px}

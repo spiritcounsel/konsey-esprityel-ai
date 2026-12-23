@@ -1,3 +1,19 @@
-{"name":"konsey-espirityel","version":"1.0.0","private":true,"engines":{"node":"22.x"},
- "scripts":{"dev":"next dev","build":"next build","start":"next start"},
- "dependencies":{"next":"16.5.3","react":"19.3.1","react-dom":"19.3.1"}}
+{
+  "name": "konsey-esprityel-ai",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@clerk/nextjs": "7.15.3"
+  }
+}

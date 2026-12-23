@@ -20,6 +20,9 @@ export async function POST(req) {
   const message = typeof b?.message === 'string' ? b.message.trim().slice(0, 1500) : '';
   const mood = [0, 1, 2, 3].includes(b?.mood) ? b.mood : -1;
   const lang = ['ht', 'en', 'fr', 'es'].includes(b?.lang) ? b.lang : 'en';
+  const history = (Array.isArray(b?.history) ? b.history : []).slice(-8)
+    .filter(h => (h?.who === 'person' || h?.who === 'sanktye') && typeof h.text === 'string')
+    .map(h => ({ who: h.who, text: h.text.slice(0, 1500) }));
   if (!message && mood < 0) return Response.json({ error: 'empty' }, { status: 400 });
 
   // Help is never rate limited and never waits for the AI.
@@ -28,7 +31,7 @@ export async function POST(req) {
   const ip = req.headers.get('do-connecting-ip') || (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
   if (tooMany(ip)) return Response.json({ error: 'slow down' }, { status: 429 });
   try {
-    return Response.json(await answer({ message, mood, lang }));
+    return Response.json(await answer({ message, mood, lang, history }));
   } catch (e) {
     console.error('sanktye:', e.name, e instanceof SyntaxError ? 'AI reply was not JSON' : e.message); // never log what people write
     return Response.json({ error: 'unavailable' }, { status: 502 });
